@@ -99,6 +99,12 @@ const onlogin = async (eve) => {
         };
         let res = await make(LOGIN_UR, 'POST', loginob);
         snackBar('success', `${res.message}, with token:${res.token}`);
+
+          localStorage.setItem("token",res.token);
+        localStorage.setItem("userRole",res.userRole);
+        localStorage.setItem("isLogin",true);
+
+        window.location.href = "dash.html"
     } catch (err) {
         snackBar('error', err.message || err.error || 'Something went wrong');
     }
